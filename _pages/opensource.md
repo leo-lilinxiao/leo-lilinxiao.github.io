@@ -91,21 +91,28 @@ nav_order: 3
     <li class="patent-entry" id="patent-cn122571589b">
       <div class="patent-content">
         <h3 class="patent-title">Runtime Semantic Authorization for Shortcut Actions in Branch-Structured Large Language Model Programs</h3>
-        <p class="patent-meta">First inventor · Granted · <span class="patent-reference">CN122571589B</span></p>
+        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · Granted · <span class="patent-reference">CN122571589B</span></p>
+      </div>
+      <span class="patent-year">2026</span>
+    </li>
+    <li class="patent-entry" id="patent-202611517731-2">
+      <div class="patent-content">
+        <h3 class="patent-title">Context Virtualization Method for Tool-Using Agents</h3>
+        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · Granted · <span class="patent-reference">Application No. 202611517731.2</span></p>
       </div>
       <span class="patent-year">2026</span>
     </li>
     <li class="patent-entry">
       <div class="patent-content">
         <h3 class="patent-title">Expert Module Selection for Mixture-of-Experts Models</h3>
-        <p class="patent-meta">First inventor · <span class="patent-reference">Application No. 202611106026.3</span></p>
+        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · <span class="patent-reference">Application No. 202611106026.3</span></p>
       </div>
       <span class="patent-year">2026</span>
     </li>
     <li class="patent-entry">
       <div class="patent-content">
         <h3 class="patent-title">Method for Evaluating Large Language Model Inference Interfaces, Terminal Device, and Storage Medium</h3>
-        <p class="patent-meta">First inventor · <span class="patent-reference">Application No. 202611242873.2</span></p>
+        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · <span class="patent-reference">Application No. 202611242873.2</span></p>
       </div>
       <span class="patent-year">2026</span>
     </li>

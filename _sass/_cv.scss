@@ -45,7 +45,6 @@
   .cv-experience-summary { margin-top: 0.6rem; }
   .cv-presentation { color: var(--global-text-color-light); }
   .cv-presentation-oral { color: var(--folio-accent); background: var(--folio-accent-bg); padding: 0.05rem 0.3rem; font-style: normal; }
-  .cv-highlight { color: var(--folio-accent); background: var(--folio-accent-bg); padding: 0.04em 0.22em; font-weight: 600; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .cv-summary-card p { max-width: 82ch; }
   .cv-entry-label { margin: 0; color: var(--folio-accent); font: 600 0.95rem/1.65 var(--font-ui); letter-spacing: 0; }
   .skill-item, .cv-service-list > li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.6rem; padding: 0.9rem 0; border-bottom: 1px solid var(--global-hairline-color); }

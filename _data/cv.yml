@@ -247,6 +247,11 @@ cv:
         awarder: ""
         summary: '<span class="cv-highlight">First inventor</span> · <strong>Granted</strong> · <span class="cv-identifier">CN122571589B</span>'
 
+      - title: Context Virtualization Method for Tool-Using Agents
+        date: 2026
+        awarder: ""
+        summary: '<span class="cv-highlight">First inventor</span> · <strong>Granted</strong> · Application No. <span class="cv-identifier">202611517731.2</span>'
+
       - title: Expert Module Selection for Mixture-of-Experts Models
         date: 2026
         awarder: ""

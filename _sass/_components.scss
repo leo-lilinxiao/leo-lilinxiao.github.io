@@ -48,6 +48,16 @@
 .patent-entry { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; gap: 1.25rem; padding: 1.25rem 0; border-top: 1px solid var(--global-divider-color); }
 .patent-title { font-size: 1.2rem; margin: 0 0 0.5rem; }
 .patent-meta { margin: 0; font: 0.95rem/1.6 var(--font-ui); color: var(--global-text-color-light); }
+.cv .cv-highlight,
+.patent-inventor {
+  color: var(--folio-accent);
+  background: var(--folio-accent-bg);
+  padding: 0.04em 0.22em;
+  font-weight: 600;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .patent-year { text-align: right; color: var(--global-text-color-light); font-size: 1rem; }
 .patent-highlight { color: var(--folio-accent); }
 .patent-reference { overflow-wrap: anywhere; }
