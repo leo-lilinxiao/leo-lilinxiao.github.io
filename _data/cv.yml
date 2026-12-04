@@ -21,6 +21,15 @@ cv:
   sections:
     Publications:
       # Match the acceptance/preprint chronology in _bibliography/papers.bib.
+      - title: "CED-MoE: Reversible Service Tiers from Frozen Expert Routers"
+        date: "2026-10-28"
+        author_position: 1
+        publisher: "arXiv:2611.34983"
+        abbr: "arXiv"
+        presentation: "Preprint"
+        url: https://arxiv.org/abs/2611.34983
+        summary: "<strong>Linxiao Li&#42;</strong>, Weipeng Cao&#42;, Jiongjiong Gu&#42;, Tingting Song, Miao Liu, Zhixiang Lu, Fanyue Kong, Zhiying Li, Minxian Xu, Qiuwu Chen&#8224;, Zhong Ming&#8224;"
+
       - title: "GenTile: Closing the Loop Between LLM Reasoning and Physical Telemetry for Autonomous NPU Graph Tuning"
         date: "2026-09-28"
         author_position: 4

@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Talks, media coverage, and research papers.
+description: Research papers, talks, and media coverage.
 nav: true
 nav_order: 2
 scholar:
@@ -12,9 +12,16 @@ scholar:
 <!-- _pages/publications.md -->
 
 <nav class="page-section-links" aria-label="Publication sections">
-  <a href="#public-talks">Talks &amp; Media</a>
-  <a href="#papers">Papers <span aria-hidden="true">&darr;</span></a>
+  <a href="#papers">Research papers</a>
+  <a href="#public-talks">Talks &amp; Media <span aria-hidden="true">&darr;</span></a>
 </nav>
+
+<section id="papers" class="publications" aria-labelledby="papers-title">
+  <h2 id="papers-title">Research papers</h2>
+
+{% bibliography %}
+
+</section>
 
 <section id="public-talks" class="public-talks" aria-labelledby="public-talks-title">
   <h2 id="public-talks-title">Talks &amp; Media</h2>
@@ -114,11 +121,4 @@ scholar:
       </div>
     </article>
   </div>
-</section>
-
-<section id="papers" class="publications" aria-labelledby="papers-title">
-  <h2 id="papers-title">Research papers</h2>
-
-{% bibliography %}
-
 </section>
