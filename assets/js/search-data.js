@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-publications",
           title: "Publications",
-          description: "Talks, media coverage, and research papers.",
+          description: "Research papers, talks, and media coverage.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
