@@ -13,8 +13,8 @@ layout: default
     {% endif %}
     {% if page.announcements and page.announcements.enabled %}
       <section class="home-section" aria-labelledby="news-title">
-        <div class="section-heading"><h2 id="news-title">News</h2><a href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">&rarr;</span></a></div>
-        {% include news.liquid limit=true %}
+        <h2 id="news-title">News</h2>
+        {% include news.liquid preview_count=page.announcements.limit %}
       </section>
     {% endif %}
     {% if page.latest_posts and page.latest_posts.enabled %}

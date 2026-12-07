@@ -1,28 +1,48 @@
 <div class="news">
   {% if site.news != blank %}
-    {% assign news_size = site.news | size %}
-    <div class="table-responsive{% if include.limit and page.announcements.scrollable and news_size > 3 %} news-scrollable{% endif %}"{% if include.limit and page.announcements.scrollable and news_size > 3 %} tabindex="0" role="region" aria-label="Recent news, scroll for more"{% endif %}>
+    {% assign news = site.news | reverse %}
+    {% assign preview_count = include.preview_count | default: news.size %}
+    {% assign older_count = news.size | minus: preview_count %}
+    <div class="table-responsive">
       <table class="table table-sm table-borderless">
-        {% assign news = site.news | reverse %}
-        {% if include.limit and page.announcements.limit %}
-          {% assign news_limit = page.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
+        <tbody>
+          {% include news_rows.liquid items=news limit=preview_count %}
+        </tbody>
+        {% if older_count > 0 %}
+          <tbody id="older-news" tabindex="-1">
+            {% include news_rows.liquid items=news offset=preview_count limit=older_count %}
+          </tbody>
         {% endif %}
-        {% for item in news limit: news_limit %}
-          <tr>
-            <th scope="row">{{ item.date | date: '%b %Y' }}</th>
-            <td>
-              {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-              {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
       </table>
     </div>
+    {% if older_count > 0 %}
+      <button id="news-toggle" class="news-more" type="button" aria-controls="older-news" aria-expanded="false" hidden>Show older news ({{ older_count }} more)</button>
+      <script>
+        {
+          const toggle = document.getElementById('news-toggle');
+          const olderNews = document.getElementById(toggle.getAttribute('aria-controls'));
+          const collapsedLabel = toggle.textContent.trim();
+
+          toggle.addEventListener('click', () => {
+            const expanded = olderNews.hidden;
+            olderNews.hidden = !expanded;
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.textContent = expanded ? 'Show less' : collapsedLabel;
+
+            if (expanded) {
+              olderNews.focus({ preventScroll: true });
+              olderNews.rows[0].scrollIntoView({ block: 'nearest' });
+            } else {
+              toggle.focus({ preventScroll: true });
+              toggle.scrollIntoView({ block: 'nearest' });
+            }
+          });
+
+          olderNews.hidden = true;
+          toggle.hidden = false;
+        }
+      </script>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}
