@@ -1,23 +1,28 @@
 /* Identical masthead geometry keeps navigation steady between pages. */
-.site-header { margin-top: 3rem; }
-.folio-masthead { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-bottom: 1.5rem; }
-.folio-identity { min-width: 0; }
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "identity photo" "profiles photo" "navigation navigation";
+  column-gap: 1.25rem;
+  margin-top: 2rem;
+}
+.folio-identity { grid-area: identity; align-self: end; min-width: 0; }
 .folio-name { font: 600 clamp(2rem, 4.2vw, 3rem)/1.15 var(--font-body); letter-spacing: -0.04em; margin: 0 0 0.35rem; }
 .folio-name a { color: var(--global-text-color); text-decoration: none; }
-.folio-subtitle { margin: 0 0 0.85rem; font: 1.3rem/1.4 var(--font-ui); color: var(--global-text-color-light); }
-.folio-profiles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.4rem; font: 1rem/1.4 var(--font-ui); }
+.folio-subtitle { margin: 0 0 0.55rem; font: 1.2rem/1.4 var(--font-ui); color: var(--global-text-color-light); }
+.folio-profiles { grid-area: profiles; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.4rem; font: 1rem/1.4 var(--font-ui); }
 .folio-profiles a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; }
 .site-icon { display: block; width: 1em; height: 1em; flex: 0 0 auto; fill: currentColor; }
 .folio-profiles i { width: 1em; text-align: center; font-size: 0.95em; }
 .folio-profiles .gitcode-icon { --gitcode-mark: url("data:image/png;base64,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"); display: block; width: 1.05em; height: 1.05em; background: currentColor; -webkit-mask: var(--gitcode-mark) center / contain no-repeat; mask: var(--gitcode-mark) center / contain no-repeat; }
-.folio-portrait { display: block; width: 152px; height: 166px; flex: 0 0 auto; object-fit: cover; object-position: center 42%; border-radius: 2px; }
-.folio-navigation { display: flex; align-items: stretch; justify-content: space-between; gap: 1rem; border-block: 1px solid var(--global-divider-color); }
+.folio-portrait { grid-area: photo; align-self: center; display: block; width: 128px; height: 140px; object-fit: cover; object-position: center 42%; border-radius: 2px; }
+.folio-navigation { grid-area: navigation; margin-top: 1.25rem; padding-right: 4.5rem; border-block: 1px solid var(--global-divider-color); }
 .folio-navigation ul { display: flex; flex-wrap: wrap; column-gap: 2.5rem; padding: 0; margin: 0; list-style: none; }
 .folio-navigation li { display: flex; }
-.folio-navigation a { display: inline-flex; align-items: center; min-height: 54px; padding: 0.1rem 0; border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; font-size: 1.05rem; font-weight: 500; white-space: nowrap; }
+.folio-navigation a { display: inline-flex; align-items: center; min-height: 48px; padding: 0.1rem 0; border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; font-size: 1.05rem; font-weight: 500; white-space: nowrap; }
 .folio-navigation a:hover { border-bottom-color: var(--global-theme-color); }
 .folio-navigation a[aria-current] { color: var(--folio-accent); border-bottom-color: var(--folio-accent); }
-#light-toggle { display: inline-flex; align-items: center; justify-content: center; align-self: center; gap: 0.4rem; min-width: 64px; min-height: 44px; padding: 0.4rem; border: 0; background: none; color: var(--global-text-color-light); font: 0.85rem var(--font-ui); }
+#light-toggle { grid-area: navigation; justify-self: end; margin-top: 1.25rem; display: inline-flex; align-items: center; justify-content: center; align-self: center; gap: 0.4rem; min-width: 64px; min-height: 44px; padding: 0.4rem; border: 0; background: none; color: var(--global-text-color-light); font: 0.85rem var(--font-ui); }
 #light-toggle:hover { color: var(--global-theme-color); }
 #light-toggle .theme-toggle-icon { display: inline-flex; width: 1em; justify-content: center; }
 @media (max-width: 700px) {
@@ -26,15 +31,26 @@
   .folio-profiles { gap: 0.1rem 1rem; }
 }
 @media (max-width: 600px) {
-  .site-header { margin-top: 1.6rem; }
-  .folio-masthead { gap: 1rem; align-items: flex-start; }
-  .folio-portrait { width: 84px; height: 100px; }
-  .folio-name { font-size: 1.65rem; }
-  .folio-subtitle { font-size: 0.95rem; }
-  .folio-profiles { font-size: 0.85rem; gap: 0 0.9rem; }
-  .folio-navigation { position: relative; padding-right: 0; gap: 0; }
-  .folio-navigation ul { column-gap: 1.3rem; padding-right: 1.75rem; }
-  .folio-navigation a { min-height: 46px; font-size: 0.95rem; }
-  #light-toggle { position: absolute; right: -0.4rem; top: 1px; min-width: 32px; width: 32px; padding: 0.25rem; }
+  .site-header {
+    margin-top: 1.2rem;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "identity photo photo" "profiles profiles theme" "navigation navigation navigation";
+    gap: 0.35rem;
+  }
+  .folio-identity { align-self: center; }
+  .folio-portrait { width: 80px; height: 88px; }
+  .folio-name { font-size: clamp(1.45rem, 7.3vw, 2rem); }
+  .folio-subtitle { font-size: 0.94rem; margin: 0; }
+  .folio-profiles { align-self: center; font-size: 0.91rem; gap: 0 clamp(0.6rem, 3.4vw, 1.1rem); }
+  .folio-profiles a { min-height: 40px; gap: 0.25rem; }
+  .folio-navigation { margin: 0; padding: 0; }
+  .folio-navigation ul { justify-content: space-between; column-gap: 0.5rem; }
+  .folio-navigation a { min-height: 44px; font-size: clamp(0.85rem, 3.9vw, 1rem); }
+  #light-toggle { grid-area: theme; margin: 0 -0.45rem 0 0; min-width: 40px; }
   .theme-toggle-label { display: none; }
+}
+@media (max-width: 359px) {
+  .folio-profiles { gap: 0 0.45rem; font-size: 0.85rem; }
+  .folio-profiles a { gap: 0.18rem; }
+  .folio-navigation ul { column-gap: 0.3rem; }
 }

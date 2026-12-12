@@ -5,12 +5,9 @@ cv:
   location: Shanghai, China
   image: prof_pic.jpg
   summary: >
-    Machine learning systems researcher focusing on efficient training and inference for large-scale language models.
-    My work studies system-level optimizations including MFU improvement, communication–computation overlap,
-    MoE inference optimization, and hardware-efficient execution for large-scale AI infrastructure.
-    <br><br>
-    Currently AI Infrastructure / Training Systems Researcher at <a href="https://www.autocoder.cc/platform">AIGCode (蔻町科技)</a>.
-    Previously Senior Algorithm Researcher and TL at <a href="https://www.huaweicloud.com/lab/cloud/home.html">Huawei Cloud Architecture Innovation Lab</a>.
+    I study how to train and run large language models more efficiently.
+    At <a href="https://www.autocoder.cc/">AIGCode</a>, I work on overlapping communication with computation during training
+    and reducing the memory needed for mixture-of-experts (MoE) inference.
 
   social_networks:
     - network: GitHub
@@ -81,7 +78,7 @@ cv:
         publisher: "International Conference on Machine Learning (ICML 2026)"
         abbr: "ICML"
         presentation: "Poster"
-        url: https://openreview.net/pdf?id=IuGOrMmYCK
+        url: https://icml.cc/virtual/2026/poster/64878
         summary: "Zixiong Yang&#42;, <strong>Linxiao Li&#42;</strong>, Jiaye Lin, Binrui Wu, Xiaoyu Kang, Jiechao Gao&#8224;"
 
       - title: "EcoThink: A Green Adaptive Inference Framework for Sustainable and Accessible Agents"
@@ -95,77 +92,69 @@ cv:
 
     Public Talks:
       - title: "Communication-Aware Scheduling Optimization for Large-Scale MoE Model Training on Ascend NPUs"
-        date: "Jun 2026"
-        publisher: "Frontiers Series · Guangming Laboratory"
+        date: "2026-06"
+        organization: Guangming Laboratory
+        context: Frontiers Series
         presentation: "Academic Seminar"
         url: /talks/communication-aware-moe-training/
-        summary: "Academic seminar on communication-aware scheduling optimization for large-scale MoE model training on Ascend NPUs."
+        action: English overview
+        related:
+          label: Chinese original
+          url: https://mp.weixin.qq.com/s/tvtTHvvBlF8Kzuc21OJSKw
+          lang: zh
 
       - title: "DeepSeek-V4 Mechanism Deep Dive"
-        date: "Apr 2026"
-        publisher: "Internal Technical Sharing · AIGCode"
+        date: "2026-04"
+        organization: AIGCode
+        context: Internal Technical Sharing
         presentation: "Technical Talk"
         url: https://www.bilibili.com/video/BV1sCoLBtE3f?t=1256.3
-        summary: "Company technical interpretation and discussion of DeepSeek-V4 mechanism details."
 
       - title: "Research Methodology, Internship Planning, and Career Development"
-        date: "Dec 2025"
-        publisher: "Graduate Career Workshop · Guangming Laboratory"
+        date: "2025-12"
+        organization: Guangming Laboratory
+        organization_url: https://www.gml.ac.cn/
+        context: Graduate Career Workshop
         presentation: "Invited Talk"
-        url: https://www.gml.ac.cn/
-        summary: "Invited talk for graduate students on research methodology, internship planning, and career development."
 
     Experience:
       - company: AIGCode (蔻町科技)
-        position: AI Infrastructure / Training Systems Researcher
+        position: AI Infrastructure and Training Systems Researcher
         location: Shanghai, China
         url: https://www.autocoder.cc/platform
         start_date: 2025-11
         end_date: ""
-        summary: Leading LLM pre-training optimization and training infrastructure. Currently leading pre-training of a 300B+ parameter LLM from scratch.
+        summary: I lead work on infrastructure and pre-training for a language model with over 300 billion parameters.
         highlights:
-          - "Achieved 5x single-operator speedup (MoE Combine + FFN), improving overall MFU by 10% and reducing training cost by >10%"
-          - 'Tech stack: Triton, TileLang, <a href="https://gitcode.com/lllleo/pypto">PyPTO</a> with Tile paradigm programming'
-          - "Profiling tools for end-to-end optimization. Building next-generation AI Infra and model architectures."
+          - 'Sped up the MoE Combine + FFN operator by 5×, improving overall model FLOPs utilization by 10% and reducing training costs by over 10%.'
+          - 'Led the optimization of a customer’s MoE pre-training workload on Ascend NPUs, reaching <a href="/highlights/mfu-65-ascend/">65% MFU</a>.'
 
       - company: Huawei Technologies Co., Ltd.
-        position: Senior Algorithm Researcher Leader / PL (Huawei Fellow Team)
+        position: Senior Algorithm Researcher and Team Lead
         location: Shenzhen, China
         start_date: 2023-09
         end_date: 2025-11
-        summary: TL at <a href="https://www.huaweicloud.com/lab/cloud/home.html">Huawei Cloud Architecture Innovation Lab (Cloud Lab)</a>, under <a href="https://www.huaweicloud.com/intl/en-us/news/20240325154553142.html">Huawei Fellow Jiongjiong (Dennis) Gu</a> (Chief Architect). Led a 10+ person joint team with the <a href="https://www.gml.ac.cn/kytd/189.html">Guangming Laboratory</a> on intelligent resource scheduling. All annual performance ratings A.
+        summary: At <a href="https://www.huaweicloud.com/lab/cloud/home.html">Huawei Cloud Architecture Innovation Lab</a>, I worked under <a href="https://www.huaweicloud.com/intl/en-us/news/20240325154553142.html">Jiongjiong (Dennis) Gu</a>, Huawei Fellow and Chief Architect.
         highlights:
-          - '<strong>MoE Memory Offloading</strong>: Expert offloading for MoE LLM inference on Ascend NPUs. TTFT &lt;3s, TPOT &lt;100ms. Supports BF16/W8A8 (DeepSeek V3). (<a href="https://live.huawei.com/hdc2025/meeting/cn/15569.html">HDC 2025</a>, ~50 min)'
-          - '<strong>NPU User-Space Virtualization</strong>: Multi-tenant NPU sharing with &lt;3% overhead, utilization 10%→30%+. (<a href="https://live.huawei.com/hdc2025/meeting/cn/15569.html">HDC 2025</a>, ~50 min)'
-          - '<strong><a href="https://www.huaweicloud.com/intl/en-us/product/flexus-x.html">Huawei Cloud Flexus</a> FRCP</strong>: iTransformer capacity prediction for X/L instances, deployed at scale.'
-          - '<strong>QoS MoE Model</strong>: MAE 3%, classification accuracy 99.995%. Key support for Agricultural Bank of China HCS project.'
+          - 'Led a team of 10+ people from Huawei Cloud and <a href="https://www.gml.ac.cn/kytd/189.html">Guangming Laboratory</a> to improve resource scheduling.'
+          - 'Deployed iTransformer models to predict capacity needs for <a href="https://www.huaweicloud.com/intl/en-us/product/flexus-x.html">Huawei Cloud Flexus</a> X and L instances.'
 
       - company: Huawei Technologies Co., Ltd.
         position: Software Development Leader
         location: Chengdu, China
         start_date: 2021-09
         end_date: 2023-08
-        summary: Led 5-person team as Committer. Core developer on <a href="https://www.huaweicloud.com/product/dwr.html">Data Workshop</a> distributed messaging system. (incl. internship from Sep 2021)
-        highlights:
-          - "Built on Pulsar distributed messaging middleware with self-developed storage engine"
-          - "Zero P3 incidents over 6 months; supported major customers at scale"
+        summary: I joined as an intern and later led a five-person team building the distributed messaging system for <a href="https://www.huaweicloud.com/product/dwr.html">Data Workshop</a> using Apache Pulsar and a custom storage engine.
 
     Selected Research Projects:
       - name: Ascend NPU User-Space Virtualization
-        summary: >
-          Designed a user-space virtualization framework for Ascend NPUs to improve hardware utilization in large-scale AI training.
-        highlights:
-          - 'Achieved <span class="cv-highlight"><3% performance overhead</span> while increasing NPU utilization from 10% to 30%'
+        summary: 'I designed a way for multiple tenants to share Ascend NPUs. Utilization rose from 10% to <span class="cv-highlight">30%</span> with less than 3% overhead.'
 
       - name: MoE Inference Memory Offloading
-        summary: >
-          Designed a memory offloading framework for large-scale Mixture-of-Experts inference to reduce GPU memory pressure.
-        highlights:
-          - 'Achieved <span class="cv-highlight"><3% overhead</span> while maintaining TTFT <3s and TPOT <100ms in production systems'
-          - '<span class="cv-highlight">Huawei Cloud High-Potential Patent</span>: A MoE Model-Oriented Inference Optimization Method'
+        summary: 'I designed a system that offloads experts to reduce memory use during inference. In production, time to first token stayed below <span class="cv-highlight">3 seconds</span> and subsequent tokens took less than 100 ms each.'
 
       - name: ""
-        summary: 'Both projects were deployed in Huawei Cloud and announced at <a href="https://live.huawei.com/hdc2025/meeting/cn/15569.html">Huawei HDC 2025</a> (~50 min mark).'
+        summary: 'Huawei Cloud deployed both systems and showcased them at <a href="https://live.huawei.com/hdc2025/meeting/cn/15569.html">HDC 2025</a> (around 50 minutes into the recording).'
 
     Education:
       - institution: The University of Sydney
@@ -196,19 +185,49 @@ cv:
 
     Open Source:
       - name: Codex AutoResearch
-        summary: 'Creator · <span class="cv-highlight" title="GitHub stars as of Sep 25, 2026">2,651 Stars</span> — <a href="https://github.com/leo-lilinxiao/codex-autoresearch">GitHub</a>. A self-directed iterative research system for Codex that continuously cycles through modify, verify, retain/discard, and repeat.'
+        role: Creator
+        url: https://github.com/leo-lilinxiao/codex-autoresearch
+        summary: Runs experiments in Codex and keeps changes that improve a chosen metric.
+        recognition: 2,651 Stars
+        description: >-
+          A self-directed iterative research system for Codex that continuously cycles through modify, verify, retain/discard, and repeat.
+          Enables autonomous research loops without human intervention.
 
       - name: PyPTO
-        summary: 'Contributor — <a href="https://gitcode.com/lllleo/pypto">GitCode</a>. High-performance programming framework for AI accelerators using tile-based programming (PTO paradigm), compiling tensor graphs to hardware instructions via multi-level IR.'
+        role: Contributor
+        url: https://gitcode.com/lllleo/pypto
+        summary: Compiles tile-based tensor programs into kernels for GPUs and NPUs.
+        description: >-
+          High-performance programming framework for AI accelerators using tile-based programming (PTO paradigm).
+          Compiles tensor graphs to hardware instructions via multi-level IR, enabling efficient kernel development for GPU/NPU targets.
 
       - name: PyPTO-AutoGrad
-        summary: 'Creator — <a href="https://gitcode.com/lllleo/pypto-autograd">GitCode</a>. Source-code level automatic differentiation tool for PyPTO kernels, generating readable and editable backward kernels from forward definitions.'
+        role: Creator
+        url: https://gitcode.com/lllleo/pypto-autograd
+        summary: Generates editable backward kernels directly from PyPTO forward code.
+        description: >-
+          Source-code level automatic differentiation tool for PyPTO kernels.
+          Generates readable and editable backward kernels from forward definitions, simplifying gradient computation for custom AI accelerator kernels.
 
       - name: Modern LLM Notebook
-        summary: 'Contributor · <span class="cv-highlight" title="GitHub stars as of Sep 25, 2026">215 Stars</span> — <a href="https://github.com/walkinglabs/modern-llm-notebook">GitHub</a>, <a href="https://walkinglabs.github.io/modern-llm-notebook/">Website</a>. A hands-on PyTorch curriculum for building modern LLM systems from scratch, covering tokenization, attention, MoE, inference, evaluation, and distillation.'
+        role: Contributor
+        url: https://github.com/walkinglabs/modern-llm-notebook
+        website: https://walkinglabs.github.io/modern-llm-notebook/
+        summary: A hands-on guide to building language models in PyTorch, from tokenization to inference and distillation.
+        recognition: 215 Stars
+        show_merged_prs: true
+        description: >-
+          A hands-on PyTorch curriculum for building modern LLM systems from scratch, covering tokenization, attention, MoE, inference, evaluation, and distillation.
 
       - name: Pie
-        summary: 'Contributor · <span class="cv-highlight" title="GitHub stars as of Sep 25, 2026">217 Stars</span> — <a href="https://github.com/pie-project/pie">GitHub</a>, <a href="https://pie-project.org/">Website</a>. A programmable LLM serving system for custom inference logic, stateful agents, and serving-side optimization.'
+        role: Contributor
+        url: https://github.com/pie-project/pie
+        website: https://pie-project.org/
+        summary: Lets developers customize how a language model serves requests and maintains state across agent interactions.
+        recognition: 217 Stars
+        show_merged_prs: true
+        description: >-
+          A programmable LLM serving system for custom inference logic, stateful agents, and serving-side optimization.
 
     Awards:
       - title: 'Huawei ICT Software Competition — <span class="cv-highlight">14th / 5200+</span>'
@@ -252,15 +271,17 @@ cv:
     Patents:
       # Certificate: ZL 2026 1 1075117.5; grant publication CN122571589B, 2026-09-25.
       - title: Runtime Semantic Authorization for Shortcut Actions in Branch-Structured Large Language Model Programs
+        id: patent-cn122571589b
         date: 2026
         awarder: ""
         summary: '<span class="cv-highlight">First inventor</span> · <strong>Granted</strong> · <span class="cv-identifier">CN122571589B</span>'
 
       # Certificate: ZL 2026 1 1517731.2; grant publication CN123031884B, 2026-12-11.
       - title: Context Virtualization Method for Tool-Using Agents
+        id: patent-202611517731-2
         date: 2026
         awarder: ""
-        summary: '<span class="cv-highlight">First inventor</span> · <strong>Granted</strong> 11 Dec 2026 · <span class="cv-identifier">CN123031884B</span>'
+        summary: '<span class="cv-highlight">First inventor</span> · <strong>Granted</strong> · <span class="cv-identifier">CN123031884B</span>'
 
       - title: Expert Module Selection for Mixture-of-Experts Models
         date: 2026
@@ -272,12 +293,12 @@ cv:
         awarder: ""
         summary: '<span class="cv-highlight">First inventor</span> · Application No. <span class="cv-identifier">202611242873.2</span>'
 
-      - title: A MoE Model-Oriented Inference Optimization Method
+      - title: An Inference Optimization Method for MoE Models
         date: 2024
         awarder: '<span class="cv-highlight">Huawei Cloud High-Potential Patent</span>'
         summary: "Invention patent for MoE large model inference memory offloading optimization."
 
-      - title: A Latency-Aware Serverless Request Scheduling Strategy
+      - title: A Latency-Aware Request Scheduling Strategy for Serverless Platforms
         date: 2024
         awarder: ""
         summary: "Invention patent for intelligent serverless request scheduling."
@@ -286,7 +307,7 @@ cv:
       - name: Teaching
         summary: "<strong>Teaching Assistant</strong> at The University of Sydney.<br>Operating Systems and Algorithm Design."
       - name: Reviewing
-        summary: "Reviewer for <strong>NeurIPS 2026</strong> and <strong>ICLR 2027</strong>."
+        summary: "Reviewer for <strong>NeurIPS 2026</strong>, <strong>ICLR 2027</strong>, <strong>CVPR 2027</strong>, and <strong>WWW 2027</strong>."
 
     Skills:
       - name: Core Domains

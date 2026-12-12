@@ -7,8 +7,11 @@
     <li class="list-group-item">
       {% if entry.name != blank %}
         {% if entry.url != blank %}
-          <h6 class="title">
-            <a href="{{ entry.url }}" target="_blank">{{ entry.name }}</a>
+          <h6 class="title{% if entry.role %} project-title{% endif %}">
+            <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
+            {% if entry.role %}
+              <span class="project-role-badge{% if entry.role == 'Creator' %} project-role-creator{% endif %}">{{ entry.role }}</span>
+            {% endif %}
           </h6>
         {% else %}
           <h6 class="title">{{ entry.name }}</h6>

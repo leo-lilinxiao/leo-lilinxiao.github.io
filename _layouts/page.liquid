@@ -12,9 +12,13 @@ layout: default
   {% if page.back_link %}
     {% include reading_back_link.liquid %}
   {% endif %}
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+  <header class="post-header{% if page.section_link %} heading-row{% endif %}">
+    <h1 class="post-title">{{ page.heading | default: page.title }}</h1>
+    {% if page.section_link %}
+      <a href="#{{ page.section_link.id }}">{{ page.section_link.label | escape }} <span aria-hidden="true">&darr;</span></a>
+    {% elsif page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
   </header>
 
   <article>

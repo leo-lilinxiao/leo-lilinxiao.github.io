@@ -3,8 +3,6 @@
   --river-year-color: var(--global-theme-color);
   --river-line-opacity: 0.45;
 
-  .post-header { margin-bottom: 1.15rem; }
-
   .gallery-section { position: relative; isolation: isolate; }
   .gallery-section[hidden] { display: none; }
   .gallery-section::before {
@@ -17,23 +15,31 @@
     pointer-events: none;
   }
 
+  .post-header.heading-row {
+    column-gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
   .gallery-tabs {
     display: flex;
-    gap: 2.2rem;
-    margin: 0 0 1.5rem;
-    border-bottom: 1px solid var(--global-divider-color);
+    gap: 1.65rem;
 
     a {
       display: inline-flex;
       align-items: center;
-      padding: 0.65rem 0 0.85rem;
+      min-height: 44px;
+      padding-bottom: 0.95rem;
       border-bottom: 2px solid transparent;
       margin-bottom: -1px;
       color: var(--global-text-color-light);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      &[aria-selected="true"] { color: color-mix(in srgb, var(--global-theme-color) 90%, var(--global-text-color)); border-color: var(--global-theme-color); }
+      font: 1rem/1.5 var(--font-ui);
+      &[aria-selected="true"] {
+        font-weight: 600;
+        color: color-mix(in srgb, var(--global-theme-color) 90%, var(--global-text-color));
+        border-color: var(--global-theme-color);
+      }
       &:hover { color: color-mix(in srgb, var(--global-theme-color) 90%, var(--global-text-color)); }
       &:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 4px; }
     }
@@ -360,11 +366,16 @@ body.gallery-lightbox-open { overflow: hidden; }
   .gallery-lightbox-original { color: #7cbcff; font-size: 0.82rem; }
 }
 
+@media (max-width: 600px) {
+  .page-gallery .gallery-tabs {
+    gap: 1rem;
+    a { font-size: 0.925rem; padding-bottom: 0.65rem; }
+  }
+}
+
 @media (max-width: 767px) {
   .page-gallery {
     .gallery-section::before { inset-inline: 0; }
-    .gallery-tabs { gap: 1.6rem; }
-    .gallery-tabs a { font-size: 0.95rem; }
     .gallery-life-intro { margin: 1.25rem 0; }
     .gallery-guide { text-align: left; margin-bottom: 1.1rem; }
     .gallery-river { padding-bottom: 3rem; }

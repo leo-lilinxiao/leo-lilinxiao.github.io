@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 permalink: /gallery/
 title: Gallery
 description: Research milestones and memories along the way.
@@ -8,13 +8,15 @@ nav_order: 4
 gallery_timeline: true
 ---
 
-<div class="gallery-tabs" role="tablist" aria-label="Gallery sections">
-  <a id="tab-milestones" role="tab" href="#milestones" data-gallery-tab="milestones" aria-controls="gallery-milestones-panel" aria-selected="true">Milestones</a>
-  <a id="tab-life" role="tab" href="#life" data-gallery-tab="life" aria-controls="gallery-life-panel" aria-selected="false" tabindex="-1">Along the way</a>
-</div>
+<header class="post-header heading-row">
+  <h1 class="post-title">{{ page.title }}</h1>
+  <div class="gallery-tabs" role="tablist" aria-label="Gallery sections">
+    <a id="tab-milestones" role="tab" href="#milestones" data-gallery-tab="milestones" aria-controls="gallery-milestones-panel" aria-selected="true">Milestones</a>
+    <a id="tab-life" role="tab" href="#life" data-gallery-tab="life" aria-controls="gallery-life-panel" aria-selected="false" tabindex="-1">Along the way</a>
+  </div>
+</header>
 
 <section id="gallery-milestones-panel" data-gallery-section="milestones" class="gallery-section" role="tabpanel" aria-labelledby="tab-milestones">
-<p class="gallery-guide">Newest first <span aria-hidden="true">·</span> Click photos to enlarge</p>
 {% include gallery_river.liquid events=site.data.gallery label="Milestones, newest first" prioritize_first_row=true %}
 </section>
 

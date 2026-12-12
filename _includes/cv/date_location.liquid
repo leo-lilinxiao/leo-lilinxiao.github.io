@@ -1,0 +1,21 @@
+{% assign start_date = include.entry.start_date | default: include.entry.startDate %}
+{% assign end_date = include.entry.end_date | default: include.entry.endDate %}
+{% if start_date != blank %}
+  {% assign start_year = start_date | split: '-' | first %}
+  {% assign end_year = end_date | split: '-' | first | default: 'Present' %}
+  <span class="cv-date-badge">
+    {%- if start_year != end_year -%}
+      {{ start_year }}–{{ end_year }}
+    {%- elsif start_date contains '-' and end_date contains '-' and start_date != end_date -%}
+      {{ start_date | slice: 0, 7 | append: '-01' | date: '%b' }}–{{ end_date | slice: 0, 7 | append: '-01' | date: '%b %Y' }}
+    {%- else -%}
+      {{ start_year }}
+    {%- endif -%}
+  </span>
+{% endif %}
+{% if include.entry.location %}
+  <p class="location">
+    <i class="fa-solid fa-location-dot iconlocation" aria-hidden="true"></i>
+    {{ include.entry.location }}
+  </p>
+{% endif %}

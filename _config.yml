@@ -12,6 +12,7 @@ description: >
 footer_text: ""
 keywords: leo li, linxiao li, 李麟霄, AI infrastructure, LLM, large language model, MoE, Huawei, training systems, inference optimization, academic homepage, computer science
 lang: en
+timezone: Asia/Shanghai
 icon: favicon.ico # use favicon from assets/img/
 
 url: https://leo-lilinxiao.github.io
@@ -115,6 +116,7 @@ kramdown:
 include: ["_pages", "_scripts"]
 exclude:
   - bin/
+  - tmp/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile

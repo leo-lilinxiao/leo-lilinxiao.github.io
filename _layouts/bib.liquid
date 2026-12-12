@@ -1,6 +1,6 @@
 ---
 ---
-<div class="row">
+<div class="row" id="{{ entry.key }}">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
@@ -36,14 +36,12 @@
     </div>
   {% endif %}
 
-  <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
+  <div class="{% if site.enable_publication_thumbnails %}col-sm-10{% else %}col-sm-12{% endif %}">
     <!-- Title -->
     <div class="title">
-      {% if entry.pdf %}
-        <a href="{{ entry.pdf }}" target="_blank">{{ entry.title }}</a>
-      {% elsif entry.url %}
-        <a href="{{ entry.url }}" target="_blank">{{ entry.title }}</a>
+      {% assign paper_url = entry.url | default: entry.pdf %}
+      {% if paper_url %}
+        <a href="{{ paper_url }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
       {% else %}
         {{ entry.title }}
       {% endif %}
@@ -163,7 +161,7 @@
         <a href="https://doi.org/{{ entry.doi }}" class="publication-link">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="publication-link">arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="publication-link">arXiv</a>
       {% endif %}
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="publication-link">HAL</a>

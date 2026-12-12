@@ -14,26 +14,10 @@ layout: default
 {% endcomment %}
 
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {{ page.title }}
-      {% if page.cv_pdf %}
-        <a
-          {% if page.cv_pdf contains '://' %}
-            href="{{ page.cv_pdf }}"
-          {% else %}
-            href="{{ page.cv_pdf | relative_url }}"
-          {% endif %}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="float-right"
-        >
-          <i class="fa-solid fa-file-pdf"></i>
-        </a>
-      {% endif %}
-    </h1>
-    {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
+  <header class="post-header heading-row">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.cv_pdf %}
+      <a href="{{ page.cv_pdf | relative_url }}" download>Download CV (PDF) <span aria-hidden="true">&darr;</span></a>
     {% endif %}
   </header>
 
@@ -155,6 +139,7 @@ layout: default
                 {% assign entries = section_entries %}
                 {% include cv/awards.liquid %}
               {% elsif section_title == 'Publications' %}
+                {% include author_key.liquid %}
                 {% assign publication_dates = section_entries | group_by: 'date' | sort: 'name' %}
                 {% assign entries = empty_array %}
                 {% for date_group in publication_dates %}
@@ -163,13 +148,12 @@ layout: default
                 {% endfor %}
                 {% assign publication_years = entries | group_by_exp: 'publication', "publication.date | date: '%Y'" | sort: 'name' | reverse %}
                 {% for year_group in publication_years %}
-                  <h4 class="cv-publication-year">{{ year_group.name }}</h4>
+                  <h3 class="cv-publication-year">{{ year_group.name }}</h3>
                   {% assign entries = year_group.items %}
                   {% include cv/publications.liquid hide_year=true %}
                 {% endfor %}
               {% elsif section_title == 'Public Talks' %}
-                {% assign entries = section_entries %}
-                {% include cv/publications.liquid %}
+                {% include public_talks.liquid entries=section_entries compact=true %}
               {% elsif section_title == 'Skills' %}
                 {% assign entries = section_entries %}
                 {% include cv/skills.liquid %}
@@ -408,8 +392,15 @@ layout: default
   {% if page.toc and page.toc.sidebar %}
     <aside class="cv-layout-aside" aria-label="CV section navigation">
       <nav id="toc-sidebar" class="cv-top-toc" aria-labelledby="cv-contents-title" data-toc-static>
-        <h2 id="cv-contents-title" data-toc-skip>Contents</h2>
-        <ol class="nav">{{ cv_toc_items }}</ol>
+        <details open>
+          <summary id="cv-contents-title">Contents <span>{{ cv_toc_items | split: '</li>' | size }} sections</span></summary>
+          <ol class="nav">{{ cv_toc_items }}</ol>
+        </details>
+        <script>
+          if (window.matchMedia('(max-width: 600px)').matches) {
+            document.querySelector('#toc-sidebar details').open = false;
+          }
+        </script>
       </nav>
     </aside>
   {% endif %}

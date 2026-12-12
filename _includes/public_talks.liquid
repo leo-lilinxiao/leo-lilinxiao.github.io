@@ -1,0 +1,50 @@
+<div class="public-talk-list">
+  {% for entry in include.entries %}
+    <article class="public-talk-card"{% if entry.id %} id="{{ entry.id }}"{% endif %}>
+      <div class="public-talk-meta">
+        <time datetime="{{ entry.date }}">{{ entry.date | append: '-01' | date: '%b %Y' }}</time>
+        <span class="public-talk-type">{{ entry.presentation | escape }}</span>
+      </div>
+      <div class="public-talk-content">
+        <h3>
+          {% if entry.url %}
+            {% capture link_attributes -%}
+              href="{{ entry.url | relative_url }}"{% if entry.lang %} hreflang="{{ entry.lang }}"{% endif %}{% if entry.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}
+            {%- endcapture %}
+            <a {{ link_attributes }}>{{ entry.title | escape }}</a>
+          {% else %}
+            {{ entry.title | escape }}
+          {% endif %}
+        </h3>
+        <div class="public-talk-context">
+          <strong>
+            {%- if entry.organization_url -%}
+              <a href="{{ entry.organization_url }}" target="_blank" rel="noopener noreferrer">{{ entry.organization | escape }}</a>
+            {%- else -%}
+              {{ entry.organization | escape }}
+            {%- endif -%}
+          </strong>
+          {% if include.compact %}<span class="talk-separator" aria-hidden="true">·</span>{% endif %}
+          <span>{{ entry.context | escape }}</span>
+        </div>
+        {% unless include.compact %}
+          {% if entry.note %}<p>{{ entry.note | escape }}</p>{% endif %}
+          {% if entry.action %}
+            <div class="reading-links">
+              <a {{ link_attributes }}>
+                {{ entry.action | escape }}
+                {% if entry.url contains '://' %}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{% endif %}
+              </a>
+              {% if entry.related %}
+                <a href="{{ entry.related.url | relative_url }}"{% if entry.related.lang %} hreflang="{{ entry.related.lang }}"{% endif %}{% if entry.related.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                  {{ entry.related.label | escape }}
+                  {% if entry.related.url contains '://' %}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{% endif %}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endunless %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

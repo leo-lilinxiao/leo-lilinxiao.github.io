@@ -1,20 +1,24 @@
+.author-key, .cv .author-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  margin: 0;
+  color: var(--global-text-color-light);
+  font: 0.95rem/1.5 var(--font-ui);
+}
 .publications {
   h2.bibliography, h3.bibliography { font-size: 1.65rem; margin: 1.5rem 0 0.5rem; }
   ol.bibliography { padding: 0; margin: 0; list-style: none; }
   ol.bibliography > li { padding: 1.4rem 0; border-top: 1px solid var(--global-divider-color); }
   ol.bibliography > li > .row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.6rem; margin: 0; }
   .row > .abbr, .row > .col-sm-10 { padding: 0; width: auto; max-width: none; min-width: 0; }
-  .publication-venue { display: block; font: 1rem/1.6 var(--font-body); color: var(--global-text-color-light); text-decoration: none; }
+  .publication-venue { display: block; font: 600 1rem/1.6 var(--font-ui); color: var(--folio-accent); text-decoration: none; }
   .publication-venue a { color: inherit; }
   .abbr .preview { width: 100%; margin-top: 0.7rem; border-radius: 0; box-shadow: none; }
-  .title { font: 600 1.22rem/1.4 var(--font-body); margin-bottom: 0.3rem; }
-  .title a { color: var(--global-theme-color); text-decoration: none; }
-  .title a:hover { color: var(--global-theme-color); text-decoration: underline; }
   .author { font-size: 1.02rem; line-height: 1.6; color: var(--global-text-color-light); }
   .author em { color: var(--global-text-color); font-style: normal; font-weight: 600; }
   .periodical { margin-top: 0.15rem; font-size: 1rem; color: var(--global-text-color-light); }
   .periodical:empty { display: none; }
-  .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.15rem 1.1rem; margin-top: 0.4rem; font: 0.95rem/1.5 var(--font-ui); }
   .links .publication-link { display: inline-flex; align-items: center; min-height: 36px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; font: inherit; text-transform: none; color: var(--global-theme-color); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: var(--global-link-underline-color); }
   .links .publication-link:hover { color: var(--global-hover-color); text-decoration-color: currentColor; }
   .publication-toggle.is-active { font-weight: 600; text-decoration-thickness: 2px; }
@@ -24,26 +28,75 @@
   .hidden { display: none; margin: 0.8rem 0 0; padding: 1rem 1.2rem; background: var(--global-surface-color); border-left: 2px solid var(--global-divider-color); font-size: 1rem; }
   .hidden.open { display: block; }
   .hidden p:last-child, .hidden pre, .hidden figure { margin-bottom: 0; }
-  .hidden pre { padding: 0; font-size: 0.8rem; }
+  .hidden pre { padding: 0; font-size: 0.85rem; }
+  .bibtex pre { white-space: pre-wrap; overflow-wrap: anywhere; background: transparent; }
+  .bibtex .code-display-wrapper .copy {
+    position: static;
+    opacity: 1;
+    margin: 0 0 0.5rem;
+    padding: 0.3rem 0.65rem;
+    font: 600 0.95rem/1.5 var(--font-ui);
+    color: var(--global-theme-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+  }
   .badges { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
 }
+.publications .title, .public-talk-content h3 {
+  font: 600 1.22rem/1.4 var(--font-body);
+  margin: 0 0 0.3rem;
+  a { color: var(--global-theme-color); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+.publications .links, .public-talk-content .reading-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  margin-top: 0.4rem;
+  font: 0.95rem/1.5 var(--font-ui);
+}
 .public-talks { margin-top: 3rem; }
-.public-talk-card { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.6rem; padding: 1.4rem 0; border-top: 1px solid var(--global-divider-color); }
-.public-talk-meta { font-size: 1rem; color: var(--global-text-color-light); }
-.public-talk-meta span { display: block; }
-.public-talk-type { font: 0.85rem/1.5 var(--font-ui); margin-top: 0.3rem; }
+.public-talk-card { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 1rem; padding: 1.4rem 0; border-top: 1px solid var(--global-divider-color); }
+.public-talk-meta { display: flex; flex-direction: column; gap: 0.2rem; font-size: 1rem; color: var(--global-text-color-light); }
+.public-talk-type { color: var(--folio-accent); font: 600 0.875rem/1.5 var(--font-ui); }
 .public-talk-content { min-width: 0; }
-.public-talk-content h3 { font-size: 1.22rem; line-height: 1.4; margin: 0 0 0.5rem; }
-.public-talk-content h3 a { color: var(--global-theme-color); text-decoration: none; }
-.public-talk-content h3 a:hover { color: var(--global-theme-color); text-decoration: underline; }
-.public-talk-context { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; font: 0.95rem/1.5 var(--font-ui); color: var(--global-text-color-light); }
-.public-talk-content p { font-size: 1rem; margin: 0.6rem 0 0; }
+.public-talk-context {
+  color: var(--global-text-color-light);
+  font: 1rem/1.55 var(--font-ui);
+  text-wrap: pretty;
+  strong { color: var(--global-text-color); }
+  .talk-separator { padding-inline: 0.2em; }
+}
+.public-talk-content p { font-size: 1rem; margin: 0.4rem 0 0; }
+@media (min-width: 375px) {
+  .public-talks .public-talk-context {
+    --context-gap: 0.85em;
+    display: flex;
+    align-items: baseline;
+    column-gap: var(--context-gap);
+    span {
+      border-inline-start: 1px solid var(--global-divider-color);
+      padding-inline-start: var(--context-gap);
+      line-height: 1.15;
+    }
+  }
+}
 @media (max-width: 600px) {
   .publications ol.bibliography > li > .row, .public-talk-card { grid-template-columns: 1fr; gap: 0.4rem; }
-  .publications .publication-venue, .public-talk-meta { font: 0.9rem/1.5 var(--font-ui); }
-  .public-talk-meta { display: flex; gap: 0.75rem; align-items: baseline; }
-  .public-talk-type { margin: 0; }
+  .publications .publication-venue, .public-talk-meta { font-size: 0.95rem; }
+  .public-talk-meta { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 0.75rem; align-items: baseline; }
+  .public-talk-context { font-size: 0.95rem; }
+  .public-talks .public-talk-context { --context-gap: 0.5em; }
   .publications .title, .public-talk-content h3 { font-size: 1.16rem; }
   .publications .author, .publications .periodical { font-size: 0.98rem; }
   .publications .hidden { padding: 0.8rem; }
+}
+@media (max-width: 374px) {
+  .public-talk-context strong { display: block; }
+  .public-talk-context .talk-separator { display: none; }
+}
+@media (max-width: 359px) {
+  .page-publications .post-header { column-gap: 0.4rem; }
+  .page-publications .post-title { font-size: 1.7rem; }
 }
