@@ -98,7 +98,7 @@ nav_order: 3
     <li class="patent-entry" id="patent-202611517731-2">
       <div class="patent-content">
         <h3 class="patent-title">Context Virtualization Method for Tool-Using Agents</h3>
-        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · Granted · <span class="patent-reference">Application No. 202611517731.2</span></p>
+        <p class="patent-meta"><span class="patent-inventor">First inventor</span> · Granted 11 Dec 2026 · <span class="patent-reference">CN123031884B</span></p>
       </div>
       <span class="patent-year">2026</span>
     </li>
