@@ -1,3 +1,4 @@
+% Website abstracts are two-sentence summaries. The paper links lead to the original work.
 % Website chronology uses acceptance dates, conference notification dates, or the first arXiv submission.
 % These are separate from the publication year and from individual submission dates.
 % Within the same date, order by Linxiao Li's position in the author list.
@@ -7,6 +8,39 @@
 % Zeta v1: https://arxiv.org/abs/2606.14187
 % NeurIPS: https://neurips.cc/Conferences/2026/CallForPapers
 % GenTile: accepted 2026-09-28, online 2026-10-22, https://www.sciopen.com/article/10.26599/AIR.2026.9150015
+
+% ICLR 2027: announced on the site in December 2026.
+@inproceedings{li2027certijoin,
+  title     = {{CertiJoin}: Certified Early Termination for Compound {LLM} Programs},
+  author    = {Linxiao Li and Qiuwu Chen and Weipeng Cao and Kong Fanyue and Zhiying Li and Jiongjiong Gu and Zhong Ming†},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  abbr      = {ICLR},
+  timeline_date = {2026-12-17},
+  author_position = {1},
+  url       = {https://openreview.net/forum?id=n1OLNd3zAC},
+  bibtex_show = {true},
+  abstract  = {A compound LLM program combines the outputs of several model calls. CertiJoin saves time and tokens by canceling pending calls as soon as it proves they cannot change the final result.},
+  pdf       = {https://openreview.net/pdf?id=n1OLNd3zAC},
+  award     = {Poster},
+  award_name = {Poster},
+}
+
+@inproceedings{li2027ctrlrecon,
+  title     = {{CtrlRecon}: Steering Expressive Human Reconstruction toward Prescribed States},
+  author    = {Zhiying Li and Haojia Chen and Jiyun and Xingyang Liu and Linxiao Li and Feiran Huang and Guanggang Geng†},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  abbr      = {ICLR},
+  timeline_date = {2026-12-17},
+  author_position = {5},
+  url       = {https://openreview.net/forum?id=MNZOx2SRbM},
+  bibtex_show = {true},
+  abstract  = {CtrlRecon alters a photo to give the resulting 3D avatar a pose or expression we choose. In tests of H32 and OSX-L on UBody and 3DPW, 91.45% to 100% of attacks met every target.},
+  pdf       = {https://openreview.net/pdf?id=MNZOx2SRbM},
+  award     = {Poster},
+  award_name = {Poster},
+}
 
 % CED-MoE v1: https://arxiv.org/abs/2611.34983
 @article{li2026cedmoe,
@@ -18,7 +52,7 @@
   timeline_date = {2026-10-28},
   author_position = {1},
   bibtex_show = {true},
-  abstract  = {CED-MoE lets a frozen mixture-of-experts model serve different compute budgets without retraining or reloading the model. It uses router traces to calibrate how many experts each token executes and preserves the original weights of the experts it keeps. On Qwen3-30B-A3B, it retained 96.7% of full-budget GSM8K accuracy while using 60.8% fewer routed expert calls.},
+  abstract  = {CED-MoE uses past routing decisions to run fewer experts per token without retraining the model. On GSM8K, Qwen3-30B-A3B made 60.8% fewer expert calls and retained 96.7% of its original accuracy.},
   arxiv     = {2611.34983},
   pdf       = {https://arxiv.org/pdf/2611.34983},
   url       = {https://arxiv.org/abs/2611.34983},
@@ -34,7 +68,7 @@
   timeline_date = {2026-09-28},
   author_position = {4},
   bibtex_show = {true},
-  abstract  = {GenTile combines LLM reasoning with on-device telemetry to automate NPU computation graph tuning. A research agent diagnoses bottlenecks from profiles, and a development agent generates hardware-legal optimizations using compiler feedback. Evaluations on Ascend 910B cover projection operators from Qwen3.5-32B and Qwen2.5-7B, measuring latency, energy, memory use, hardware efficiency, and numerical error.},
+  abstract  = {GenTile uses profiling data and compiler feedback to find NPU operations it can combine. On Ascend 910B, the fused Qwen projections produced identical results, ran 6% to 16% faster and used up to 13% less energy.},
   doi       = {10.26599/AIR.2026.9150015},
   url       = {https://www.sciopen.com/article/10.26599/AIR.2026.9150015},
   pdf       = {https://www.sciopen.com/local/article_pdf/10.26599/AIR.2026.9150015.pdf},
@@ -50,7 +84,7 @@
   author_position = {2},
   url       = {https://neurips.cc/virtual/2026/loc/sydney/poster/148777},
   bibtex_show = {true},
-  abstract  = {Multimodal large language models (MLLMs) achieve strong performance in translating WebUI screenshots into HTML/CSS. However, when they face multiple frontend frameworks (React/Vue/Angular), they often suffer from negative transfer that leads to compilation failures. These failures commonly stem from mixing framework specific syntax and violating framework constraints. This paper studies supervised fine tuning for multi-framework WebUI code generation and proposes a phase-wise MLLM tuning method driven by compatibility and heterogeneity signals across frameworks. We first apply a normalization mapping that preserves each framework's native syntax while suppressing noise from variable naming and literal content. We then estimate cross framework heterogeneity and compatibility offline, and automatically derive training groups and their ordering by maximizing a phased objective. Finally, we perform phase-wise adapter tuning to reduce cross framework interference. Experiments on multiple benchmarks show that the proposed method improves both generation quality and compilation success rates compared with baselines.},
+  abstract  = {Models sometimes mix up the syntax of React, Vue, and Angular. When we grouped similar frameworks and trained the models in stages, code quality improved and more of the generated projects compiled successfully.},
   award     = {Poster},
   award_name = {Poster},
 }
@@ -66,7 +100,7 @@
   url       = {https://neurips.cc/virtual/2026/poster/153939},
   code      = {https://github.com/leo-lilinxiao/MESCoder},
   bibtex_show = {true},
-  abstract  = {Generating codes from UI screenshots has recently benefited from MLLMs, yet existing methods centered on HTML targets and transfer poorly to multi-frameworks such as React, Vue, and Angular. However, unlike HTML, which does not entail compilation issues, generating executable code in multi-framework settings is more challenging due to framework-specific differences in syntax and failure modes, as well as the need to maintain global consistency across files. To address this problem, we study executable multi-framework front-end code generation and propose MESCoder, a tree-structured self-corrective generation framework. Our method first extracts a structural scaffold from the screenshot and then constructs sub-trees and assembly relations step by step, transforming large project generation into a sequence of localized decisions. On top of this scaffold, we introduce a unified Project Agent that continuously revises its own partial project under runtime sandbox feedback and dynamically chooses between local repair and cluster level repair. For training, we adopt a two-stage strategy that first initializes the policy offline to learn basic multi-framework generation and repair priors, and then refines it with online reinforcement learning to optimize long horizon executability and final page quality. The resulting framework models multi-framework executability as a conditioned project state transition process and improves the stability and quality of complex front end generation through self correction. Experiments show that our method improves executability, while narrowing the visual-fidelity gap to HTML-based generation.},
+  abstract  = {MESCoder builds a page from a screenshot one component at a time, testing and fixing the code in a sandbox. More projects ran successfully, and we narrowed the gap with HTML generators in visual accuracy.},
   award     = {Poster},
   award_name = {Poster},
 }
@@ -81,7 +115,7 @@
   author_position = {5},
   url       = {https://neurips.cc/virtual/2026/loc/sydney/poster/155984},
   bibtex_show = {true},
-  abstract  = {Large language models rely on positional representations for long context modeling, yet are typically trained on short sequences and evaluated at much longer lengths. Bridging this gap requires positional encodings remaining distinguishable at large distances while generalizing beyond the training length. In this paper, we identify a structural limitation of existing rotary-based positional encodings: all positional dimensions are controlled by a single global index, which couples training-time positional variation with long-range extrapolation. To address this, we propose Tree Rotary Positional Encoding (TPE), a structured multi-scale positional encoding designed for training from scratch that represents absolute position through combinations of different components, avoiding single-index extrapolation. We further devise an Offset-based Positional Training (OPT) strategy to improve learning interactions across TPE components, enabling better generalization to longer contexts. We theoretically analyze that its multi-scale decomposition enables effective combinatorial position coverage. Experimental results show strong gains under extreme length extrapolation: with a 1.2B model trained from scratch on length 512, our TPE achieves a 64× extrapolation to 32K tokens, reducing perplexity from 4532.21 (RoPE) to 149.96, with comparable inference-time efficiency.},
+  abstract  = {We trained a 1.2B-parameter model on 512-token sequences and tested it on sequences 64 times as long. At 32K tokens, tracking positions at multiple scales cut perplexity from 4,532.21 with standard RoPE to 149.96.},
   award     = {Poster},
   award_name = {Poster},
 }
@@ -96,7 +130,7 @@
   author_position = {4},
   selected  = {true},
   bibtex_show = {true},
-  abstract  = {Zeta is a dual whitening optimizer for matrix-aware neural network training. It combines coordinate whitening and spectral whitening to address coordinate-wise scale imbalance in momentum matrices, improving conditioning and orthogonalization reliability across language modeling, MoE, and vision workloads.},
+  abstract  = {During training, some entries in a momentum matrix can grow much larger than others. With Zeta, we rescaled them before spectral whitening, which reduced orthogonalization errors and helped language and vision models converge faster.},
   arxiv     = {2606.14187},
   pdf       = {https://arxiv.org/pdf/2606.14187v2},
   code      = {https://github.com/AIGCodeOS/aigcode_zeta_optimizer},
@@ -113,7 +147,7 @@
   author_position = {1},
   selected  = {true},
   bibtex_show = {true},
-  abstract  = {EcoThink is a green adaptive inference framework that addresses LLM overthinking in agent systems. It achieves an average of 40.4% energy savings (up to 81.9%) without significant performance loss, making AI agents more sustainable and accessible.},
+  abstract  = {EcoThink's lightweight router lets a model answer simple questions directly and work through harder ones step by step. Across nine benchmarks, it used 40.4% less energy on average with no statistically significant drop in performance.},
   award     = {Oral},
   award_name = {Oral (Selection Rate: 4.6%)},
   google_scholar_id = {g5Ck-dwhA_QC},
@@ -131,7 +165,7 @@
   author_position = {2},
   selected  = {true},
   bibtex_show = {true},
-  abstract  = {We propose a deterministic component mining approach for multi-framework UI2Code generation, enabling accurate and framework-agnostic code synthesis from UI designs.},
+  abstract  = {Our system finds repeated layouts in a screenshot and generates one component for each pattern. In tests across HTML, React, Vue, and Angular, it produced better-structured code and reused more components than earlier methods.},
   award     = {Poster},
   award_name = {Poster},
   pdf       = {https://openreview.net/pdf?id=IuGOrMmYCK},

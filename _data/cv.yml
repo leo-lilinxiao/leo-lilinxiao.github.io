@@ -17,8 +17,29 @@ cv:
 
   sections:
     Publications:
-      # Match the acceptance/preprint chronology in _bibliography/papers.bib.
+      # Group by publication year, then sort by timeline date and author position as in papers.bib.
+      - title: "CertiJoin: Certified Early Termination for Compound LLM Programs"
+        year: 2027
+        date: "2026-12-17"
+        author_position: 1
+        publisher: "International Conference on Learning Representations (ICLR 2027)"
+        abbr: "ICLR"
+        presentation: "Poster"
+        url: https://openreview.net/forum?id=n1OLNd3zAC
+        summary: "<strong>Linxiao Li</strong>, Qiuwu Chen, Weipeng Cao, Kong Fanyue, Zhiying Li, Jiongjiong Gu, Zhong Ming&#8224;"
+
+      - title: "CtrlRecon: Steering Expressive Human Reconstruction toward Prescribed States"
+        year: 2027
+        date: "2026-12-17"
+        author_position: 5
+        publisher: "International Conference on Learning Representations (ICLR 2027)"
+        abbr: "ICLR"
+        presentation: "Poster"
+        url: https://openreview.net/forum?id=MNZOx2SRbM
+        summary: "Zhiying Li, Haojia Chen, Jiyun, Xingyang Liu, <strong>Linxiao Li</strong>, Feiran Huang, Guanggang Geng&#8224;"
+
       - title: "CED-MoE: Reversible Service Tiers from Frozen Expert Routers"
+        year: 2026
         date: "2026-10-28"
         author_position: 1
         publisher: "arXiv:2611.34983"
@@ -28,6 +49,7 @@ cv:
         summary: "<strong>Linxiao Li&#42;</strong>, Weipeng Cao&#42;, Jiongjiong Gu&#42;, Tingting Song, Miao Liu, Zhixiang Lu, Fanyue Kong, Zhiying Li, Minxian Xu, Qiuwu Chen&#8224;, Zhong Ming&#8224;"
 
       - title: "GenTile: Closing the Loop Between LLM Reasoning and Physical Telemetry for Autonomous NPU Graph Tuning"
+        year: 2026
         date: "2026-09-28"
         author_position: 4
         publisher: "CAAI Artificial Intelligence Research"
@@ -36,6 +58,7 @@ cv:
         summary: "Zidong Han, Zeru Liu, Chen Li, <strong>Linxiao Li</strong>, Junchao Ma, Weipeng Cao&#8224;"
 
       - title: "Phase-wise MLLM Tuning for Multi-framework WebUI Code Generation"
+        year: 2026
         date: "2026-09-24"
         author_position: 2
         url: https://neurips.cc/virtual/2026/loc/sydney/poster/148777
@@ -45,6 +68,7 @@ cv:
         summary: "Haoran Ma&#42;, <strong>Linxiao Li&#42;</strong>, Chenyue Wang, Haochen Sui, Jiechao Gao&#8224;"
 
       - title: "Toward Executable Multi-framework Front-end Code Generation with Self-Correction"
+        year: 2026
         date: "2026-09-24"
         author_position: 1
         url: https://neurips.cc/virtual/2026/poster/153939
@@ -55,6 +79,7 @@ cv:
         summary: "<strong>Linxiao Li&#42;</strong>, Haoran Ma&#42;, Chenyue Wang, Jiaye Lin, Haochen Sui, Jiechao Gao&#8224;"
 
       - title: "Tree Rotary Positional Encoding for Extreme Length Extrapolation from Scratch"
+        year: 2026
         date: "2026-09-24"
         author_position: 5
         url: https://neurips.cc/virtual/2026/loc/sydney/poster/155984
@@ -64,6 +89,7 @@ cv:
         summary: "Qiuwu Chen&#42;, Ziteng Huang&#42;, Shuhai Zhang&#42;, Zimo Liu, <strong>Linxiao Li</strong>, Ying Sun, Yuchen Li, Yifan Zhang, Yaofo Chen&#8224;, Mingkui Tan&#8224;"
 
       - title: "Zeta: Dual Whitening for Matrix Optimization via Coordinate-Adaptive Preconditioning"
+        year: 2026
         date: "2026-06-12"
         author_position: 4
         publisher: "arXiv:2606.14187"
@@ -73,6 +99,7 @@ cv:
         summary: "Kaiwen Chen&#42;, Shuhai Zhang&#42;, Zimo Liu, <strong>Linxiao Li</strong>, Ying Sun, Yuchen Li, Yifan Zhang, Bo Han, Mingkui Tan&#8224;, Qiuwu Chen&#8224;"
 
       - title: "Deterministic Component Mining for Multi-framework UI2Code Generation"
+        year: 2026
         date: "2026-04-30"
         author_position: 2
         publisher: "International Conference on Machine Learning (ICML 2026)"
@@ -82,6 +109,7 @@ cv:
         summary: "Zixiong Yang&#42;, <strong>Linxiao Li&#42;</strong>, Jiaye Lin, Binrui Wu, Xiaoyu Kang, Jiechao Gao&#8224;"
 
       - title: "EcoThink: A Green Adaptive Inference Framework for Sustainable and Accessible Agents"
+        year: 2026
         date: "2026-01-13"
         author_position: 1
         publisher: "The Web Conference (WWW 2026)"

@@ -162,13 +162,12 @@ line(cv["name"], "Heading", 18)
 heading("Publications")
 line("* Equal contribution    ·    † Corresponding author", "Sans", 10.4, muted)
 y += 11
-for paper in sorted(sections["Publications"], key=lambda p: (p["date"], p["author_position"])):
-    label = f'{paper["abbr"]} {paper["date"][:4]}'
+for paper in sorted(sections["Publications"], key=lambda p: (-p["year"], p["date"], p["author_position"])):
+    label = f'{paper["abbr"]} {paper["year"]}'
     if paper.get("presentation") == "Oral":
         label += " · Oral"
     authors = html.unescape(paper["summary"]).replace("<strong>", "<b>").replace("</strong>", "</b>")
     row(label, link(paper["title"], paper["url"]), authors)
-    y += 5
 heading("Granted patents as first inventor")
 for patent in sections["Patents"]:
     if clean(patent["summary"]).startswith("First inventor · Granted"):

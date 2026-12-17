@@ -146,7 +146,7 @@ layout: default
                   {% assign same_date_entries = date_group.items | sort: 'author_position' %}
                   {% assign entries = entries | concat: same_date_entries %}
                 {% endfor %}
-                {% assign publication_years = entries | group_by_exp: 'publication', "publication.date | date: '%Y'" | sort: 'name' | reverse %}
+                {% assign publication_years = entries | group_by: 'year' | sort: 'name' | reverse %}
                 {% for year_group in publication_years %}
                   <h3 class="cv-publication-year">{{ year_group.name }}</h3>
                   {% assign entries = year_group.items %}
