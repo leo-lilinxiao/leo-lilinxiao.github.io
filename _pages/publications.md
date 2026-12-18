@@ -11,6 +11,7 @@ section_link:
   id: public-talks
 scholar:
   bibliography_group_tag: h2
+compact_venues: true
 media:
   - id: mfu-65-media
     title: 65% MFU on Ascend
@@ -37,6 +38,18 @@ media:
 ---
 
 <section id="papers" class="publications" aria-label="Research papers">
+  {% conference_authorship %}
+  <p class="paper-overview">
+    <span class="conference-summary">
+      <strong>Selected venues</strong>
+      <span class="conference-venues">
+        {% for venue in conference_authorship.venues %}
+          <span><b>{{ venue[0] | escape }}</b>&thinsp;×{{ venue[1] }}</span>
+        {% endfor %}
+      </span>
+    </span>
+    <span class="conference-authorship"><strong>{{ conference_authorship.lead_count }} papers</strong> as first or co-first author</span>
+  </p>
   {% include author_key.liquid %}
 
 {% bibliography %}

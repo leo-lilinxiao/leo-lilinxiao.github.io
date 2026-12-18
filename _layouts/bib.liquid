@@ -1,19 +1,31 @@
 ---
 ---
 <div class="row" id="{{ entry.key }}">
+  {% capture presentation %}
+    {% if entry.award %}
+      <span class="{% if entry.award == 'Poster' %}presentation{% else %}award{% endif %}">
+        {{- entry.award_name | default: entry.award -}}
+      </span>
+    {% endif %}
+  {% endcapture %}
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
-          <abbr class="publication-venue">
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
-            {% else %}
-              <div>{{- entry.abbr -}}</div>
-            {% endif %}
-          </abbr>
-        {% else %}
-          <abbr class="publication-venue">{{ entry.abbr }}</abbr>
+        {% if page.compact_venues %}{% assign full_venue = entry.booktitle | default: entry.journal %}{% endif %}
+        <abbr class="publication-venue"{% if full_venue %} title="{{ full_venue | escape }}"{% endif %}>
+          {%- if site.data.venues[entry.abbr].url -%}
+            <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
+          {%- else -%}
+            {{ entry.abbr }}
+          {%- endif -%}
+        </abbr>
+        {% if full_venue %}
+          {{ presentation }}
+          {% if entry.arxiv %}
+            <span class="venue-detail">{{ entry.arxiv }}</span>
+          {% elsif entry.month %}
+            <span class="venue-detail">{{ entry.month | capitalize }} {{ entry.year }}</span>
+          {% endif %}
         {% endif %}
       {% endif %}
       {% if entry.preview %}
@@ -140,20 +152,14 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% assign entry_date = entrymonth | append: ' ' | append: entryyear | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entry_date != "" %}, {% endif %}{{ entry_date }}{% endcapture %}
-    <div class="periodical">
+    <div class="{% if full_venue %}sr-only{% else %}periodical{% endif %}">
       {{ periodical | strip }}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entry.note %}<div class="periodical">{{ entry.note | strip }}</div>{% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
-      {% if entry.award %}
-        <span class="{% if entry.award == 'Poster' %}presentation{% else %}award{% endif %}">
-          {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
-        </span>
-      {% endif %}
+      {% unless full_venue %}{{ presentation }}{% endunless %}
       {% if entry.abstract %}
         <button type="button" class="publication-toggle abstract publication-link" aria-controls="abstract-{{ entry.key }}" aria-expanded="false" aria-label="Abstract for {{ entry.title | strip_html | escape }}">Abstract</button>
       {% endif %}
