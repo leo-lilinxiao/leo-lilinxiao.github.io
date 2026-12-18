@@ -16,6 +16,12 @@ cv:
       username: leo-li-446371103
 
   sections:
+    Academic Service:
+      - name: Reviewing
+        summary: "Reviewer for <strong>NeurIPS 2026</strong>, <strong>ICLR 2027</strong>, <strong>CVPR 2027</strong>, and <strong>WWW 2027</strong>."
+      - name: Teaching
+        summary: "<strong>Teaching Assistant</strong> for Operating Systems and Algorithm Design at the University of Sydney."
+
     Publications:
       # Group by publication year, then sort by timeline date and author position as in papers.bib.
       - title: "CertiJoin: Certified Early Termination for Compound LLM Programs"
@@ -330,12 +336,6 @@ cv:
         date: 2024
         awarder: ""
         summary: "Invention patent for intelligent serverless request scheduling."
-
-    Academic Service:
-      - name: Teaching
-        summary: "<strong>Teaching Assistant</strong> at The University of Sydney.<br>Operating Systems and Algorithm Design."
-      - name: Reviewing
-        summary: "Reviewer for <strong>NeurIPS 2026</strong>, <strong>ICLR 2027</strong>, <strong>CVPR 2027</strong>, and <strong>WWW 2027</strong>."
 
     Skills:
       - name: Core Domains
